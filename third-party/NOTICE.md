@@ -19,15 +19,17 @@ Lisans metinleri: `third-party/ponytail/LICENSE`, `third-party/unslop-0design/`.
 - unslop-audit kural kanonunu `https://oleg.design/unslop/mcp` (salt-okunur, yalnızca resources) adresinden okur. `.mcp.json` KOPYALANMADI;
   MCP bağlantısı kurulmadıkça skill kanon adımında durur. Detector (`scripts/detect.mjs`) tamamen yerel çalışır ve kaynak kodu ağa göndermez.
 
-## Onay bekleyenler (aktif EDİLMEDİ)
+## Reddedilen / ertelenen (aktif EDİLMEDİ)
+
+Durumların tek yetkili kaynağı `docs/DECISIONS-REQUIRED.md` içindeki **D19**'dur; bu tablo yalnızca gerekçeleri ve sabit commit'leri taşır.
 
 | Kaynak | Sabit commit | Durum | Neden |
 |---|---|---|---|
-| https://github.com/tonone-ai/elephant | e187d1a7f6296a3bcb7ca0f59a84931953a83ee6 | SEÇİLMEDİ (2026-12-06, proje sahibi kararı) | `elephant-autorecord.js` her `git commit` öncesi `ELEPHANT.md` dosyasını sessizce stage eder; "yetkisiz stage/commit yok" kuralı ve scope-guard ile çatışır |
+| https://github.com/tonone-ai/elephant | e187d1a7f6296a3bcb7ca0f59a84931953a83ee6 | REJECTED (D19) | `elephant-autorecord.js` her `git commit` öncesi `ELEPHANT.md` dosyasını sessizce stage eder; "yetkisiz stage/commit yok" kuralı ve scope-guard ile çatışır |
 | https://github.com/Panniantong/Agent-Reach | 8d9ecc1f5521fe7d223cde782aaa4005695e2671 | ERTELENDİ (CANDIDATE, D19) | Sistem paketleri (node, uv, ffmpeg, chrome), sosyal platform çerezleri, "cloak" stealth tarayıcı backend'i. Engineering Office kapsamında (uygulama geliştirme, kod, ajan otomasyonu) ihtiyaç yok; gerçek bir araştırma ihtiyacı doğunca D19'daki tetikleyiciyle yeniden açılır |
 | https://github.com/poteto/noodle (unslop skill) | 82d2921c52370f23f29086de81ccfb600939c037 | REJECTED (D19) | Aynı işlevi (UI/kod kalitesi denetimi) ikinci bir sahiple kapsar; asıl ürün Engineering Director ile çakışan bir Go orkestratörü |
 
-## Elephant: vishesh9131/elephant (SEÇİLDİ, kullanıcı makinesinde plugin kurulumu)
+## Elephant: vishesh9131/elephant (APPROVED_PILOT, D19; henüz kurulu değil, kullanıcı makinesinde plugin kurulumu)
 
 Kaynak: https://github.com/vishesh9131/elephant, v0.4.5, sabit commit 05161a44faf6a30e5b6e2596858de9807a6e8b4d, MIT.
 Skill'leri (`elephant`, `resume`) plugin'in sağladığı `elephant_command` MCP aracına bağlıdır; bu yüzden repoya KOPYALANMADI,
@@ -44,12 +46,12 @@ Gereksinim: `python3` (3.10+) PATH'te. Kurulumdan ÖNCE şartlar:
 
 Gizlilik bildirimi (kaynak): analitik/telemetri yok, hesap yok, veri yerel; `forget`, `clean`, `pin`, `compact` komutları var.
 
-## Entegre EDİLEMEyenler
+## Entegre EDİLEMEyenler (D19 ile aynı statü)
 
-| Kaynak | Sebep |
-|---|---|
-| https://github.com/howells/skills (unslop) | Repoda LICENSE dosyası yok; lisanssız kodu kopyalamak yasak. Yazardan lisans netleşene kadar bekler |
-| Lewdwig-V/unslop | Repo herkese açık değil ya da kaldırılmış (anonim klon reddedildi) |
+| Kaynak | Statü (D19) | Sebep |
+|---|---|---|
+| https://github.com/howells/skills (unslop), commit a52eba9f99a7b837e01c885a71ce7faa0142b799 | REJECTED | Repoda LICENSE dosyası yok; lisanssız kodu kopyalamak yasak. Yazar lisans eklerse yeniden açılır |
+| Lewdwig-V/unslop | UNKNOWN (kapalı sayılır) | Repo herkese açık değil ya da kaldırılmış (anonim klon reddedildi) |
 
 ## Durum etiketleri
 - Kaynak ve commit: VERIFIED (GitHub'dan indirildi, `diff -r` ile birebir karşılaştırıldı).
