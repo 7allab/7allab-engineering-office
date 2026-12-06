@@ -1506,9 +1506,9 @@ Statüler: `O4 INCONCLUSIVE`, `K2-05-C UNVERIFIED`, `K2-05-F NOT_ACCEPTED`, `K2 
 
 Bu karar kurulum, test yurutme, sistem degisikligi, urun repo erisimi, ajan dispatch, Git islemi veya K2/K3/K4 kabulu yetkisi degildir; her kampanya ayri acik yetki ister.
 
-## D19 - Ucuncu taraf skill'ler: Ponytail, unslop-audit, Elephant secimi ve ret/erteleme kayitlari - 2026-12-06 OWNER DELEGATED (merge ile teyit)
+## D19 - Ucuncu taraf skill'ler: Ponytail, unslop-audit, Elephant secimi ve ret/erteleme kayitlari - 2026-12-06 OWNER DELEGATED - MERGED (PR #1, c5bbbcd)
 
-**Durum: PROPOSED-BY-DELEGATE.** Proje sahibi (Cem) 2026-12-06'da kararlarin Claude tarafindan verilmesini istedi; bu kayit o karari ve gerekcesini icerir. Sahibin PR'i merge etmesi karari teyit sayilir. Merge edilmezse hicbir madde gecerli olmaz.
+**Durum: IN FORCE (2026-12-06, PR #1 merge edildi, merge commit c5bbbcd; Owner merge ile teyit etti).** Onceki durum: PROPOSED-BY-DELEGATE. Proje sahibi (Cem) 2026-12-06'da kararlarin Claude tarafindan verilmesini istedi; bu kayit o karari ve gerekcesini icerir. Sahibin PR'i merge etmesi karari teyit sayilir. Merge edilmezse hicbir madde gecerli olmaz.
 
 **Dayanak ve kayit yeri.** `governance/skill-tool-registry.md` (1.1.1) SHA-256 ile kilitlidir (D4 tablosu ve `inventory/source-manifest.json`). Registry bu karar icin DEGISTIRILMEZ; hash'ler aynen gecerlidir. Ucuncu taraf kaynaklarin kontrollu envanteri `third-party/NOTICE.md` dosyasidir. Registry'ye isleme, pilot sonucu ile birlikte tek bir v1.1.2 ratifikasyonunda yapilir (ayri karar).
 
@@ -1537,3 +1537,9 @@ Bu karar kurulum, test yurutme, sistem degisikligi, urun repo erisimi, ajan disp
 **Gerekce ozeti:** Kayit mekanizmasi D17/D18 ile ayni (artimli karar girdisi); ratifiye belgenin hash'i bozulmaz. Pilot, Registry Bolum 13 asamalarini (kaynak ve guvenlik incelemesi yapildi, sahip yetkisi bu kararla) kanitli sekilde kaydeder. Ertelenen/reddedilenler icin inceleme maliyeti (D17 kullanim sinirlari) harcanmaz.
 
 Bu karar `.claude/settings.json`, hook, MCP veya global ayar degisikligi yetkisi degildir; commit/push yetkisi yalnizca bu PR icin sahibin 2026-12-06 sohbet onayidir (D17 sinirlari diger isler icin aynen gecerlidir).
+
+**D19 pilot kaniti (2026-12-06, Owner makinesi, Windows, Node v24.18.0; ekran ciktilari Owner tarafindan getirildi):**
+- Ponytail: `/ponytail-help` Claude Code icinde tetiklendi ve yardim karti dondu. `/ponytail-review commit 99270e8` calisti, 2 salt-okunur shell komutu kosturdu, scope-guard engel koymadi; iki gercek bulgu dondurdu (NOTICE/D19 statu tutarsizligi, D19 durum satiri), ikisi bu kayitla duzeltildi. Ciktilar (a) ve (b) icin kanit; hook'lar kurulu degil, "always-on" davranisi YOK (beklenen).
+- unslop-audit: `detect.mjs` Windows'ta ornek HTML uzerinde calisti (`B-7`, 1 white bulgu, 0 red). Skill'in Claude Code icinde tetiklenmesi: NOT TESTED.
+- Elephant: kurulmadi; `doctor` ve `forget` dogrulamasi: NOT TESTED.
+- Durum: statuler APPROVED_PILOT olarak kalir. VERIFIED_OPERATIONAL icin unslop-audit'in Claude Code icinde audit tetiklemesi ve Elephant kosullari kalir.
