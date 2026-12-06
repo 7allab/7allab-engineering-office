@@ -29,7 +29,9 @@ Durumların tek yetkili kaynağı `docs/DECISIONS-REQUIRED.md` içindeki **D19**
 | https://github.com/Panniantong/Agent-Reach | 8d9ecc1f5521fe7d223cde782aaa4005695e2671 | ERTELENDİ (CANDIDATE, D19) | Sistem paketleri (node, uv, ffmpeg, chrome), sosyal platform çerezleri, "cloak" stealth tarayıcı backend'i. Engineering Office kapsamında (uygulama geliştirme, kod, ajan otomasyonu) ihtiyaç yok; gerçek bir araştırma ihtiyacı doğunca D19'daki tetikleyiciyle yeniden açılır |
 | https://github.com/poteto/noodle (unslop skill) | 82d2921c52370f23f29086de81ccfb600939c037 | REJECTED (D19) | Aynı işlevi (UI/kod kalitesi denetimi) ikinci bir sahiple kapsar; asıl ürün Engineering Director ile çakışan bir Go orkestratörü |
 
-## Elephant: vishesh9131/elephant (APPROVED_PILOT, D19; henüz kurulu değil, kullanıcı makinesinde plugin kurulumu)
+## Elephant: vishesh9131/elephant (CANDIDATE, D19; Windows pilotu BAŞARISIZ, kaldırıldı)
+
+**Sonuç (2026-12-06):** Owner makinesinde (Windows) `claude plugin list` `partly loaded` ve `Hook load failed: JSON Parse error: Unexpected token '.'` gösterdi; hook'lar yüklenmedi. Olası neden Windows'ta sembolik bağlantının metne dönüşmesi (DOĞRULANMADI). Eklenti ve marketplace kaldırıldı, listede yok. Aşağıdaki kurulum şartları yalnızca yeniden açılırsa geçerlidir; ayrıntı D19 pilot kanıtındadır.
 
 Kaynak: https://github.com/vishesh9131/elephant, v0.4.5, sabit commit 05161a44faf6a30e5b6e2596858de9807a6e8b4d, MIT.
 Skill'leri (`elephant`, `resume`) plugin'in sağladığı `elephant_command` MCP aracına bağlıdır; bu yüzden repoya KOPYALANMADI,

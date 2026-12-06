@@ -1517,7 +1517,7 @@ Bu karar kurulum, test yurutme, sistem degisikligi, urun repo erisimi, ajan disp
 |---|---|---|
 | Ponytail (6 skill, hook'suz) | APPROVED_PILOT | ebd8654 |
 | unslop-audit (0design, yalnizca audit modu) | APPROVED_PILOT | 12a35cc |
-| Elephant (vishesh9131), kullanici makinesinde plugin | APPROVED_PILOT, kurulum sartlari NOTICE.md'de; kurulana kadar VERIFIED_INSTALLED degil | 05161a44 |
+| Elephant (vishesh9131), kullanici makinesinde plugin | CANDIDATE (pilot Windows'ta BASARISIZ, kaldirildi; 2026-12-06 kayit asagida). Onceki statu APPROVED_PILOT idi | 05161a44 |
 | Elephant (tonone-ai) | REJECTED: her `git commit` oncesi sessiz stage; D2 ve scope-guard ile cakisir | e187d1a |
 | poteto/noodle unslop | REJECTED: ayni islevde ikinci sahip; Director ile cakisan orkestrator | 82d2921 |
 | howells/skills unslop | REJECTED: LICENSE yok. Yazar lisans eklerse yeniden acilir | a52eba9 |
@@ -1530,7 +1530,7 @@ Bu karar kurulum, test yurutme, sistem degisikligi, urun repo erisimi, ajan disp
 3. Elephant yalnizca `ELEPHANT_DATA_DIR` proje disinda sabitlendikten ve `forget`/`clean` komutlari dogrulandiktan sonra. Sir iceren oturumlarda (borsa API anahtari, KAP/finans belgeleri) `forget` dogrulanana kadar acik tutulmaz. Repo `.claude/settings.json`'a hook eklenmez. Ayni anda iki bellek eklentisi calistirilmaz.
 4. Hicbir kaynak otomatik guncellenmez; her surum degisimi yeni SOURCE_REVIEWED gerektirir.
 
-**Pilot cikis olcutleri (VERIFIED_OPERATIONAL icin):** (a) her skill gercek bir gorevde Claude Code icinde tetiklenir ve kaydi tutulur; (b) scope-guard ile birlikte calisir, yetkisiz yazma yok; (c) Windows'ta `detect.mjs` ve Elephant `doctor` calisir; (d) Owner bagimsiz dogrular. Bunlar saglanmadan statuler VERIFIED_* yapilmaz; Claude Code icinde tetiklenme ve Windows uyumu su an NOT TESTED / UNKNOWN.
+**Pilot cikis olcutleri (VERIFIED_OPERATIONAL icin):** (a) her skill gercek bir gorevde Claude Code icinde tetiklenir ve kaydi tutulur; (b) scope-guard ile birlikte calisir, yetkisiz yazma yok; (c) Windows'ta `detect.mjs` calisir (Elephant `doctor` olcutu, pilot basarisiz oldugu icin bu olcutten cikarildi; bkz. pilot kaniti); (d) Owner bagimsiz dogrular. Bunlar saglanmadan statuler VERIFIED_* yapilmaz; Claude Code icinde tetiklenme ve Windows uyumu su an NOT TESTED / UNKNOWN.
 
 **Agent Reach yeniden acma tetikleyicisi:** Engineering Office kapsami icinde, mevcut WebSearch/WebFetch ve bagli baglayicilarla (Firecrawl, Bright Data) karsilanamayan somut bir arastirma ihtiyaci kayda gecerse. O zaman ayri SECURITY_REVIEWED gerekir; "cloak" backend ve cerez erisimi varsayilan kapali kalir.
 
@@ -1541,5 +1541,7 @@ Bu karar `.claude/settings.json`, hook, MCP veya global ayar degisikligi yetkisi
 **D19 pilot kaniti (2026-12-06, Owner makinesi, Windows, Node v24.18.0; ekran ciktilari Owner tarafindan getirildi):**
 - Ponytail: `/ponytail-help` Claude Code icinde tetiklendi ve yardim karti dondu. `/ponytail-review commit 99270e8` calisti, 2 salt-okunur shell komutu kosturdu, scope-guard engel koymadi; iki gercek bulgu dondurdu (NOTICE/D19 statu tutarsizligi, D19 durum satiri), ikisi bu kayitla duzeltildi. Ciktilar (a) ve (b) icin kanit; hook'lar kurulu degil, "always-on" davranisi YOK (beklenen).
 - unslop-audit: `detect.mjs` Windows'ta ornek HTML uzerinde calisti (`B-7`, 1 white bulgu, 0 red). Skill'in Claude Code icinde tetiklenmesi: NOT TESTED.
-- Elephant: kurulmadi; `doctor` ve `forget` dogrulamasi: NOT TESTED.
-- Durum: statuler APPROVED_PILOT olarak kalir. VERIFIED_OPERATIONAL icin unslop-audit'in Claude Code icinde audit tetiklemesi ve Elephant kosullari kalir.
+- unslop-audit (guncelleme): Claude Code v2.1.337 icinde skill yuklendi ve Faz 0'i calistirdi; kaynak koda yazma yok, MCP baglantisi kurulmadi (Owner ekran goruntusu). Tam audit'in bir gorevde tetiklenmesi: NOT TESTED.
+- Elephant (vishesh9131 v0.4.5, commit 05161a44; `--scope local` kurulum): `ELEPHANT_DATA_DIR` User degiskeni olarak ayarlandi (`C:\Users\crypt\elephant-data`, proje disinda) ve `python3` 3.10.11 duzeltildi (Store takma adi kapatildi, `python3.exe` kopyalandi). Buna ragmen `claude plugin list` durumu `partly loaded`, hata `Hook load failed: JSON Parse error: Unexpected token '.'`. Olasi neden: hook dosyasinin sembolik baglanti olmasi ve Windows'ta `../../hooks/claude-hooks.json` metnine donusmesi; dosya icerigi DOGRULANMADI (UNKNOWN). Hook'lar yuklenmedigi icin kayit yapilmadi. `doctor`/`forget` hic calistirilmadi: NOT TESTED. Karar: `claude plugin uninstall elephant@elephant --scope local` ve `claude plugin marketplace remove elephant` calistirildi; `claude plugin list` ciktisinda Elephant yok (Owner ciktisi, VERIFIED). Statu CANDIDATE'e doner. Sembolik baglanti/git ayari degistirilerek yeniden denenmez; yeniden acma icin yeni bir kaynak surumu veya Windows destegi kaniti ve yeni SOURCE_REVIEWED gerekir. `ELEPHANT_DATA_DIR` degiskeni ve bos `elephant-data` klasoru zararsiz olarak birakildi.
+- Eklenti envanteri (Owner `claude plugin list`, 2026-12-06): Ponytail eklentisi 4.8.4 kullanici kapsaminda KAPALI (skill-only entegrasyonla cakisma yok). Superpowers 7.0.2 kullanici kapsaminda ACIK; Registry'de yalnizca CANDIDATE oldugu icin Implementation/Debugging fazinda sahiplik cakismasi riski olarak ACIK DURUYOR; karar ayri adimdadir. sage ve claude-mem kapali.
+- Durum: unslop-audit ve Ponytail APPROVED_PILOT olarak kalir. VERIFIED_OPERATIONAL icin unslop-audit'in gorevde audit tetiklemesi ve Owner bagimsiz dogrulamasi kalir.
