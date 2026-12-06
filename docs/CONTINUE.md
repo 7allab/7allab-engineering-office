@@ -68,3 +68,10 @@ Son guncelleme (2): 2026-11-15 (OFFICE-004: git-read default-deny allowlist, kod
 - D18 esleme: C=PASS onerilen (commit ile kesinlesir), A acik; ara kontrol 2026-11-24.
 - Ayrinti: docs/W1B-R8-RECORD-2026-11-15.md.
 - Tarihsel satirlara dokunulmadi.
+
+## Durum eki (2026-12-06, D19 ve D20)
+- Remote artik var: github.com/7allab/7allab-engineering-office (PR #1-#4 merge edildi; main'de D19). Yukaridaki "Office reposunda remote YOK" ve "push yapilmadi" satirlari tarihseldir.
+- D19 (ucuncu taraf skill'ler): Ponytail ve unslop-audit APPROVED_PILOT; Elephant (vishesh9131) Windows'ta basarisiz, CANDIDATE; Superpowers Owner makinesinde `--scope local` ile kapatildi (git'te izlenmez). Ayrinti: D19 pilot kaniti, `third-party/NOTICE.md`.
+- D20 (PROPOSED, merge ile gecerli): K2 sert son tarihi (2026-12-05) doldu, K2 PARKED, artik-risk defteri yazildi. Yukaridaki "K2 NOT VERIFIED" ve ara kontrol/sert son satirlari tarihseldir.
+- Siradaki: Registry v1.1.2 ratifikasyonu (D19 pilotu sonrasi, tek karar), LIFEACTA'ya donus.
+- Tarihsel satirlara dokunulmadi.

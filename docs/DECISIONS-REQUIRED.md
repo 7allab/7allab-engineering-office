@@ -1545,3 +1545,44 @@ Bu karar `.claude/settings.json`, hook, MCP veya global ayar degisikligi yetkisi
 - Elephant (vishesh9131 v0.4.5, commit 05161a44; `--scope local` kurulum): `ELEPHANT_DATA_DIR` User degiskeni olarak ayarlandi (`C:\Users\crypt\elephant-data`, proje disinda) ve `python3` 3.10.11 duzeltildi (Store takma adi kapatildi, `python3.exe` kopyalandi). Buna ragmen `claude plugin list` durumu `partly loaded`, hata `Hook load failed: JSON Parse error: Unexpected token '.'`. Olasi neden: hook dosyasinin sembolik baglanti olmasi ve Windows'ta `../../hooks/claude-hooks.json` metnine donusmesi; dosya icerigi DOGRULANMADI (UNKNOWN). Hook'lar yuklenmedigi icin kayit yapilmadi. `doctor`/`forget` hic calistirilmadi: NOT TESTED. Karar: `claude plugin uninstall elephant@elephant --scope local` ve `claude plugin marketplace remove elephant` calistirildi; `claude plugin list` ciktisinda Elephant yok (Owner ciktisi, VERIFIED). Statu CANDIDATE'e doner. Sembolik baglanti/git ayari degistirilerek yeniden denenmez; yeniden acma icin yeni bir kaynak surumu veya Windows destegi kaniti ve yeni SOURCE_REVIEWED gerekir. `ELEPHANT_DATA_DIR` degiskeni ve bos `elephant-data` klasoru zararsiz olarak birakildi.
 - Eklenti envanteri (Owner `claude plugin list`, 2026-12-06): Ponytail eklentisi 4.8.4 kullanici kapsaminda KAPALI (skill-only entegrasyonla cakisma yok). Superpowers 7.0.2 kullanici kapsaminda ACIK idi; Registry'de yalnizca CANDIDATE (onay ve pilot yok) oldugu ve planlama/TDD/debug/inceleme alanlariyla Engineering Office rollerine ust uste bindigi icin KAPATILDI. Gerekce onaysiz ve etkisi olculmemis olmasidir; zarar kaniti YOKTUR (ajan tetikleme/yazma davranisi NOT TESTED). Uygulama (Owner, 2026-12-06): `claude plugin disable superpowers@claude-plugins-official --scope local`. Dogrulama (VERIFIED, Owner ciktilari): proje `.claude/settings.local.json` icinde `enabledPlugins.superpowers@claude-plugins-official = false`; `claude plugin list` proje icinde `disabled`, proje disinda (`C:\Users\crypt`) `enabled`; `git status` temiz. `settings.local.json` git'te izlenmez, yani kapanis yalnizca Owner makinesinde gecerlidir ve repoyla tasinmaz. Yeniden acmak icin Superpowers'in kaynak/guvenlik incelemesi ve rol sahipligi karari (yeni D-girdisi) gerekir; `--scope local` ile `enable` yeterlidir. `.claude/settings.json` ve global ayar degismedi. sage ve claude-mem kapali.
 - Durum: unslop-audit ve Ponytail APPROVED_PILOT olarak kalir. VERIFIED_OPERATIONAL icin unslop-audit'in gorevde audit tetiklemesi ve Owner bagimsiz dogrulamasi kalir.
+
+## D20 - K2 sert son tarihi doldu: K2 PARKED (D18 Secenek C) - 2026-12-06 OWNER DELEGATED - PROPOSED
+
+**Durum: PROPOSED-BY-DELEGATE.** Proje sahibi (Cem) 2026-12-06'da kararlarin Claude tarafindan verilmesini istedi. Bu PR merge edilince IN FORCE olur; merge edilmezse hicbir madde gecerli olmaz.
+
+**Dayanak.** D18 sert son tarihi T0+21 = 2026-12-05 idi; "en fazla 2 canli kampanya; uzatma yok". Tarih gecti. Repoda `K2 CLOSED (SCOPED, D18)` kaydi YOKTUR.
+
+**Kanit durumu (2026-12-06, GitHub `main` 79388e9 + Owner makinesi yerel dal/ağaç kontrolu; Owner ciktilari):** Owner makinesinde `main` = `origin/main`, `origin/main..HEAD` bos, izlenmeyen/degisen dosya yok; yerel dallarin tamami GitHub'da da var. Dolayisiyla asagidaki tablo eksiksiz depo durumudur.
+
+| D18 kapisi | Durum | Kaynak |
+|---|---|---|
+| A (iki eski Director kopyasi karantina) | ACIK; karantina denemesi zararli bulundu, `task/office-007-quarantine-director-copies` main'e alinmadi | `docs/K2-D18-A-QUARANTINE-RECORD-2026-11-15.md` |
+| B (D15 cevrimdisi aktarim: 1 pozitif + 2 negatif) | KAYIT YOK: NOT TESTED | - |
+| C (Write canli +/-; PermissionRequest; Bash olcum veya kapsam disi) | PASS ONERILEN (R8, mock endpoint, model tabanli siniflandirma); S3 `NOT_EXERCISED`; Bash kapsam disi kaydi PROPOSED | `docs/W1B-R8-RECORD-2026-11-15.md` |
+| D (4 dosya SHA-256 + provenans) | PASS | `docs/K2-D18-DE-HASH-RECORD-2026-11-15.md` |
+| E (4 dosya SHA-256 + provenans) | PASS SINIRLI; G1 entegrasyonu NOT TESTED | ayni kayit |
+| F (tek bagimsiz inceleme turu, on kosullarla) | KAYIT YOK: NOT TESTED; genel kapsamda hic `REVIEW_VERIFIED=YES` yok | D18 "Kanitli gecmis" |
+| Ara kontrol (2026-11-24) | Repoda ara kontrol kaydi YOK: UNKNOWN | - |
+
+2026-11-15'ten sonra K2 ile ilgili commit yoktur. `task/office-013-life010-hook-proposal` (b87d243) LIFE-010 hook sertlestirme ONERISIDIR (`proposals/`, dagitilmadi); K2 kaniti degildir.
+
+**Karar.**
+1. K2 sert son tarihe kadar `K2 CLOSED (SCOPED, D18)` olamadi; **K2 `PARKED`**. D18'in dusus kurali (Secenek C) bu sonuc icin uygulanir. Not: D18 sert son tarihin kendisini acikca "dusus" olarak adlandirmaz, ancak "uzatma yok" der; kapanmamis bir K2'yi acik birakmak D18 ile celisirdi. Bu yorum bu kararin varsayimidir.
+2. D17 native modu (scope-guard hook + `task-scope.json` + Owner stage/commit kapilari) **kalici calisma modudur**.
+3. "Uretim-ready" veya "otonom calisma" iddiasi yapilmaz.
+4. K3/K4 bu kararla yeniden tanimlanmaz; native katman etrafinda yeniden tanimlama AYRI bir karardir (D18 hukmu). Aksi karar verilene kadar K3/K4 BLOCKED (D17) kalir.
+5. Urun isi bloklanmaz (D18 "Urun isiyle iliski"); D17 sinirlari aynen gecerlidir.
+6. Yeni K2 kampanyasi, authority ledger veya attestation isi acilmaz (`test/security-pilot/` dondurulmustur).
+
+**Kalici artik-risk defteri (D18 geregi; kapanmamis maddeler, kapali sayilmaz):**
+- R-1: Iki eski Director kopyasi (project `.claude/skills` v1.2.4, synced v1.2.3) karantinaya ALINMADI; coklu sahiplik riski suruyor.
+- R-2: Ag izolasyonunun pozitif kabulu yapilmadi (D12/D15 yonu); D15 aktarim testleri NOT TESTED.
+- R-3: Bash icin guvenlik olcumu yok; kapsam disi kaydi PROPOSED.
+- R-4: PermissionRequest S3 `NOT_EXERCISED`; R8 mock endpoint uzerindedir.
+- R-5: Bagimsiz inceleme (F) tamamlanmadi; hicbir genel O4 turunda `REVIEW_VERIFIED=YES` yok; model incelemesi insan incelemesinin yerine gecmez.
+- R-6: G1 entegrasyonu ve cc-agent kalici kurulum karari ertelendi, NOT TESTED.
+- R-7: Hook bosluklari (B9) ve `docs/backlog.md` acik kalemleri gecerli; LIFE-010 hook sertlestirme onerisi dagitilmadi.
+
+**Yeniden acma kosulu.** K2 yalnizca yeni bir D-numarali karar, yeni kapanis olcutleri, yeni zaman siniri ve Owner'in acik yetkisiyle yeniden acilir.
+
+Bu karar kurulum, test, sistem degisikligi, urun repo erisimi, ajan dispatch, Git islemi veya K2/K3/K4 kabulu yetkisi degildir. Commit/push yetkisi yalnizca bu PR icin sahibin 2026-12-06 sohbet onayidir.
