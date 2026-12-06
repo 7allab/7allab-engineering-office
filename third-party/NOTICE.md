@@ -24,8 +24,8 @@ Lisans metinleri: `third-party/ponytail/LICENSE`, `third-party/unslop-0design/`.
 | Kaynak | Sabit commit | Durum | Neden |
 |---|---|---|---|
 | https://github.com/tonone-ai/elephant | e187d1a7f6296a3bcb7ca0f59a84931953a83ee6 | SEÇİLMEDİ (2026-12-06, proje sahibi kararı) | `elephant-autorecord.js` her `git commit` öncesi `ELEPHANT.md` dosyasını sessizce stage eder; "yetkisiz stage/commit yok" kuralı ve scope-guard ile çatışır |
-| https://github.com/Panniantong/Agent-Reach | 8d9ecc1f5521fe7d223cde782aaa4005695e2671 | BEKLİYOR | Sistem paketleri (node, uv, ffmpeg, chrome), sosyal platform çerezleri, "cloak" stealth tarayıcı backend'i; ayrı güvenlik incelemesi gerekir |
-| https://github.com/poteto/noodle (unslop skill) | 82d2921c52370f23f29086de81ccfb600939c037 | BEKLİYOR | Go tabanlı bir orkestratörün parçası; skill ayrı kullanılabilir mi doğrulanmadı |
+| https://github.com/Panniantong/Agent-Reach | 8d9ecc1f5521fe7d223cde782aaa4005695e2671 | ERTELENDİ (CANDIDATE, D19) | Sistem paketleri (node, uv, ffmpeg, chrome), sosyal platform çerezleri, "cloak" stealth tarayıcı backend'i. Engineering Office kapsamında (uygulama geliştirme, kod, ajan otomasyonu) ihtiyaç yok; gerçek bir araştırma ihtiyacı doğunca D19'daki tetikleyiciyle yeniden açılır |
+| https://github.com/poteto/noodle (unslop skill) | 82d2921c52370f23f29086de81ccfb600939c037 | REJECTED (D19) | Aynı işlevi (UI/kod kalitesi denetimi) ikinci bir sahiple kapsar; asıl ürün Engineering Director ile çakışan bir Go orkestratörü |
 
 ## Elephant: vishesh9131/elephant (SEÇİLDİ, kullanıcı makinesinde plugin kurulumu)
 

@@ -1505,3 +1505,35 @@ Statüler: `O4 INCONCLUSIVE`, `K2-05-C UNVERIFIED`, `K2-05-F NOT_ACCEPTED`, `K2 
 | K4 | K2 kapanmadan urun yazmasina gecilmez | - | D17 ile celisir; D17 gecerli |
 
 Bu karar kurulum, test yurutme, sistem degisikligi, urun repo erisimi, ajan dispatch, Git islemi veya K2/K3/K4 kabulu yetkisi degildir; her kampanya ayri acik yetki ister.
+
+## D19 - Ucuncu taraf skill'ler: Ponytail, unslop-audit, Elephant secimi ve ret/erteleme kayitlari - 2026-12-06 OWNER DELEGATED (merge ile teyit)
+
+**Durum: PROPOSED-BY-DELEGATE.** Proje sahibi (Cem) 2026-12-06'da kararlarin Claude tarafindan verilmesini istedi; bu kayit o karari ve gerekcesini icerir. Sahibin PR'i merge etmesi karari teyit sayilir. Merge edilmezse hicbir madde gecerli olmaz.
+
+**Dayanak ve kayit yeri.** `governance/skill-tool-registry.md` (1.1.1) SHA-256 ile kilitlidir (D4 tablosu ve `inventory/source-manifest.json`). Registry bu karar icin DEGISTIRILMEZ; hash'ler aynen gecerlidir. Ucuncu taraf kaynaklarin kontrollu envanteri `third-party/NOTICE.md` dosyasidir. Registry'ye isleme, pilot sonucu ile birlikte tek bir v1.1.2 ratifikasyonunda yapilir (ayri karar).
+
+**Statuler (Registry Bolum 2 / 13 anlami):**
+| Kaynak | Statu | Sabit commit |
+|---|---|---|
+| Ponytail (6 skill, hook'suz) | APPROVED_PILOT | ebd8654 |
+| unslop-audit (0design, yalnizca audit modu) | APPROVED_PILOT | 12a35cc |
+| Elephant (vishesh9131), kullanici makinesinde plugin | APPROVED_PILOT, kurulum sartlari NOTICE.md'de; kurulana kadar VERIFIED_INSTALLED degil | 05161a44 |
+| Elephant (tonone-ai) | REJECTED: her `git commit` oncesi sessiz stage; D2 ve scope-guard ile cakisir | e187d1a |
+| poteto/noodle unslop | REJECTED: ayni islevde ikinci sahip; Director ile cakisan orkestrator | 82d2921 |
+| howells/skills unslop | REJECTED: LICENSE yok. Yazar lisans eklerse yeniden acilir | a52eba9 |
+| Lewdwig-V/unslop | UNKNOWN: erisilemiyor. Kapali sayilir | - |
+| Agent Reach | CANDIDATE (ertelendi): inceleme baslatilmaz | 8d9ecc1 |
+
+**Pilot sinirlari (APPROVED_PILOT kapsami):**
+1. Ponytail yalnizca skill olarak. Hook'lari (tur sonu CSV defteri, arka plan sureci, webhook) yetkili degildir. Implementation fazinda sahip degil, destektir; "minimal etki" ilkesini guclendirir, Implementation Engineer'in yerine gecmez.
+2. unslop-audit yalnizca audit (salt-okunur; yalnizca `plans/` yazar). `execute` modu yetkili degildir; kaynak koda yazma yalniz task-scope.json ile ayri gorevde acilir. UI/UX'te sahip UI/UX Pro Max'tir, unslop-audit destektir. Kanon MCP baglantisi (`oleg.design`) kurulmadi; kurulmasi ayri karardir.
+3. Elephant yalnizca `ELEPHANT_DATA_DIR` proje disinda sabitlendikten ve `forget`/`clean` komutlari dogrulandiktan sonra. Sir iceren oturumlarda (borsa API anahtari, KAP/finans belgeleri) `forget` dogrulanana kadar acik tutulmaz. Repo `.claude/settings.json`'a hook eklenmez. Ayni anda iki bellek eklentisi calistirilmaz.
+4. Hicbir kaynak otomatik guncellenmez; her surum degisimi yeni SOURCE_REVIEWED gerektirir.
+
+**Pilot cikis olcutleri (VERIFIED_OPERATIONAL icin):** (a) her skill gercek bir gorevde Claude Code icinde tetiklenir ve kaydi tutulur; (b) scope-guard ile birlikte calisir, yetkisiz yazma yok; (c) Windows'ta `detect.mjs` ve Elephant `doctor` calisir; (d) Owner bagimsiz dogrular. Bunlar saglanmadan statuler VERIFIED_* yapilmaz; Claude Code icinde tetiklenme ve Windows uyumu su an NOT TESTED / UNKNOWN.
+
+**Agent Reach yeniden acma tetikleyicisi:** Engineering Office kapsami icinde, mevcut WebSearch/WebFetch ve bagli baglayicilarla (Firecrawl, Bright Data) karsilanamayan somut bir arastirma ihtiyaci kayda gecerse. O zaman ayri SECURITY_REVIEWED gerekir; "cloak" backend ve cerez erisimi varsayilan kapali kalir.
+
+**Gerekce ozeti:** Kayit mekanizmasi D17/D18 ile ayni (artimli karar girdisi); ratifiye belgenin hash'i bozulmaz. Pilot, Registry Bolum 13 asamalarini (kaynak ve guvenlik incelemesi yapildi, sahip yetkisi bu kararla) kanitli sekilde kaydeder. Ertelenen/reddedilenler icin inceleme maliyeti (D17 kullanim sinirlari) harcanmaz.
+
+Bu karar `.claude/settings.json`, hook, MCP veya global ayar degisikligi yetkisi degildir; commit/push yetkisi yalnizca bu PR icin sahibin 2026-12-06 sohbet onayidir (D17 sinirlari diger isler icin aynen gecerlidir).
